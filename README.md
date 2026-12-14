@@ -1,4 +1,4 @@
-# OpsPulse — Real-Time Fleet Operations Platform
+# OpsPulse - Real Time Fleet Operations Platform
 
 A resilient, event-driven operations platform for monitoring distributed devices, processing telemetry, evaluating configurable rules, managing incidents and delivering operational notifications.
 
