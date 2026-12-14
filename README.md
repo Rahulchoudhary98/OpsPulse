@@ -2,29 +2,28 @@
 
 A resilient, event-driven operations platform for monitoring distributed devices, processing telemetry, evaluating configurable rules, managing incidents and delivering operational notifications.
 
-Developed as a Forward Deployed Engineer technical assignment for Appscrip.
 
 ## Overview
 
 Distributed devices frequently operate under unreliable network conditions. Telemetry may arrive late, arrive multiple times, contain malformed data or accumulate locally during connectivity failures.
 
-OpsPulse addresses these challenges through durable ingestion, asynchronous processing, configurable rule evaluation, incident deduplication and real-time operational visibility.
+OpsPulse addresses these challenges through durable ingestion, asynchronous processing, configurable rule evaluation, incident deduplication and real time operational visibility.
 
 The system prioritises reliability, explainability, operational simplicity and recoverability.
 
 ## Key Features
 
-- Single-event and batch telemetry ingestion.
-- UUID-based event deduplication.
+- Single event and batch telemetry ingestion.
+- UUID based event deduplication.
 - Validation of malformed telemetry.
 - Support for delayed and out-of-order events.
-- Durable PostgreSQL-backed processing queue.
-- Configurable threshold, event-type and missing-reporting rules.
+- Durable PostgreSQL backed processing queue.
+- Configurable threshold, event type and missing reporting rules.
 - Incident creation, acknowledgement and resolution.
 - Incident evidence and rule evaluation details.
 - Transactional notification outbox with retries.
 - Worker lease recovery following interrupted processing.
-- Real-time React dashboard using Server-Sent Events.
+- Real time React dashboard using Server Sent Events.
 - Persistent SQLite-backed device simulator.
 - Structured logging and health/readiness endpoints.
 - Docker Compose deployment.
@@ -313,9 +312,3 @@ These choices favour operational simplicity for the assignment's scope while pro
 - Burst latency could be improved through concurrent workers, batch database operations and profiling.
 - Production deployment would require TLS, secret management, monitoring, backups and resource limits.
 - Fresh database initialisation was verified; a complete clean-machine deployment remains an additional validation step.
-
-## Author
-
-Rahul Sunda  
-Indian Institute of Technology Bombay  
-Forward Deployed Engineer Technical Assignment
