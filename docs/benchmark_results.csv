@@ -1,0 +1,4 @@
+"Scenario","Devices","NominalEPS","AcceptedEvents","ElapsedSeconds","ActualEPS","BacklogAfterLoad","RemainingBacklog","ObservedDrainSeconds","NewFailedJobs","LatencySamples","AverageLatencyMs","P50LatencyMs","P95LatencyMs","P99LatencyMs"
+"Normal","20","20","970","61.98","15.65","0","0","0.01","0","970","278.12","280.60","502.96","540.29"
+"High","50","50","2357","61.8","38.14","0","0","0.01","0","2357","331.17","333.01","564.29","629.71"
+"Burst","100","200","6703","61.93","108.24","0","0","0.02","0","6703","5918.51","6575.53","9699.30","9773.48"

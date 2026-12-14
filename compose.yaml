@@ -1,0 +1,181 @@
+name: opspulse
+
+x-backend-common: &backend-common
+  image: opspulse-backend:local
+
+  build:
+    context: .
+    dockerfile: Dockerfile
+
+  restart: unless-stopped
+
+  env_file:
+    - .env
+
+  environment:
+    DATABASE_URL: "postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}"
+    APP_ENV: production
+    PYTHONUNBUFFERED: "1"
+
+  depends_on:
+    postgres:
+      condition: service_healthy
+
+
+services:
+
+  postgres:
+    image: postgres:16-alpine
+
+    container_name: opspulse-postgres
+
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+    ports:
+      - "127.0.0.1:5433:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+      - ./database/migrations/001_initial_schema.sql:/docker-entrypoint-initdb.d/001_initial_schema.sql:ro
+
+      - ./database/migrations/002_rules_and_processing.sql:/docker-entrypoint-initdb.d/002_rules_and_processing.sql:ro
+
+      - ./database/migrations/003_incidents_and_notifications.sql:/docker-entrypoint-initdb.d/003_incidents_and_notifications.sql:ro
+
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/004_seed.sql:ro
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+
+  api:
+    <<: *backend-common
+
+    container_name: opspulse-api
+
+    command:
+      - python
+      - -m
+      - uvicorn
+      - app.main:app
+      - --app-dir
+      - backend
+      - --host
+      - "0.0.0.0"
+      - --port
+      - "8000"
+
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=5)"
+
+      interval: 15s
+      timeout: 8s
+      retries: 5
+      start_period: 20s
+
+
+  event-worker:
+    <<: *backend-common
+
+    container_name: opspulse-event-worker
+
+    command:
+      - python
+      - -m
+      - app.workers.event_worker
+
+
+  offline-worker:
+    <<: *backend-common
+
+    container_name: opspulse-offline-worker
+
+    command:
+      - python
+      - -m
+      - app.workers.offline_worker
+
+
+  notification-worker:
+    <<: *backend-common
+
+    container_name: opspulse-notification-worker
+
+    environment:
+      DATABASE_URL: "postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}"
+      APP_ENV: production
+      PYTHONUNBUFFERED: "1"
+      NOTIFICATION_FAILURE_RATE: "0"
+
+    command:
+      - python
+      - -m
+      - app.workers.notification_worker
+
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+    image: opspulse-frontend:local
+
+    container_name: opspulse-frontend
+
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:8080:80"
+
+    depends_on:
+      api:
+        condition: service_healthy
+
+
+  simulator:
+    <<: *backend-common
+
+    container_name: opspulse-simulator
+
+    profiles:
+      - simulation
+
+    depends_on:
+      api:
+        condition: service_healthy
+
+    command:
+      - python
+      - -m
+      - simulator.main
+      - --api-url
+      - http://api:8000
+      - --devices
+      - "12"
+      - --interval
+      - "2"
+
+    volumes:
+      - simulator_data:/app/simulator/data
+
+
+volumes:
+  postgres_data:
+  simulator_data:

@@ -1,0 +1,53 @@
+[
+    {
+        "Scenario":  "Normal",
+        "Devices":  20,
+        "NominalEPS":  20,
+        "AcceptedEvents":  970,
+        "ElapsedSeconds":  61.98,
+        "ActualEPS":  15.65,
+        "BacklogAfterLoad":  0,
+        "RemainingBacklog":  0,
+        "ObservedDrainSeconds":  0.01,
+        "NewFailedJobs":  0,
+        "LatencySamples":  970,
+        "AverageLatencyMs":  278.12,
+        "P50LatencyMs":  280.60,
+        "P95LatencyMs":  502.96,
+        "P99LatencyMs":  540.29
+    },
+    {
+        "Scenario":  "High",
+        "Devices":  50,
+        "NominalEPS":  50,
+        "AcceptedEvents":  2357,
+        "ElapsedSeconds":  61.8,
+        "ActualEPS":  38.14,
+        "BacklogAfterLoad":  0,
+        "RemainingBacklog":  0,
+        "ObservedDrainSeconds":  0.01,
+        "NewFailedJobs":  0,
+        "LatencySamples":  2357,
+        "AverageLatencyMs":  331.17,
+        "P50LatencyMs":  333.01,
+        "P95LatencyMs":  564.29,
+        "P99LatencyMs":  629.71
+    },
+    {
+        "Scenario":  "Burst",
+        "Devices":  100,
+        "NominalEPS":  200,
+        "AcceptedEvents":  6703,
+        "ElapsedSeconds":  61.93,
+        "ActualEPS":  108.24,
+        "BacklogAfterLoad":  0,
+        "RemainingBacklog":  0,
+        "ObservedDrainSeconds":  0.02,
+        "NewFailedJobs":  0,
+        "LatencySamples":  6703,
+        "AverageLatencyMs":  5918.51,
+        "P50LatencyMs":  6575.53,
+        "P95LatencyMs":  9699.30,
+        "P99LatencyMs":  9773.48
+    }
+]
